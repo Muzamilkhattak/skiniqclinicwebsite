@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SKIN-IQ Home</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&amp;display=swap">
+<style>
+:root{--gold:#B88A3C;--gold-light:#D8B66A;--gold-pale:#F0E2C2;--gold-deep:#8A6420;--ink:#14110D;--ink-2:#1D1812;--ivory:#FBF8F2;--sand:#F4EDE0;--line:#E4D9C4;--muted:#5C5242}
+body{margin:0;font-family:'Figtree',sans-serif;color:#14110D;background:#FBF8F2;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.wrap{width:min(1240px,calc(100% - 48px));margin-inline:auto}
+
+.eyebrow{display:inline-flex;align-items:center;gap:12px;margin:0;font-size:13px;line-height:18px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep)}
+.eyebrow i{display:block;width:28px;height:1px;background:currentColor}
+.eyebrow.dk{color:var(--gold-light)}
+.h2{margin:0;font-size:56px;line-height:60px;font-weight:500;letter-spacing:-.03em}
+
+.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 28px;border-radius:999px;font-size:15px;font-weight:600;white-space:nowrap;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,background .35s}
+.btn svg{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.btn:hover{transform:translateY(-2px)}
+.btn:hover svg{transform:translate(3px,-3px)}
+.btn-gold{background:linear-gradient(120deg,#B88A3C,#D8B66A);color:#14110D;box-shadow:0 10px 30px rgba(184,138,60,.28)}
+.btn-gold:hover{box-shadow:0 16px 40px rgba(184,138,60,.45)}
+.btn-ghost{border:1px solid rgba(251,248,242,.35);color:#FBF8F2}
+.btn-ghost:hover{background:rgba(251,248,242,.08)}
+.btn-ink{background:#14110D;color:#FBF8F2}
+.btn-ink:hover{box-shadow:0 14px 34px rgba(20,17,13,.3)}
+
+.gold-text{background:linear-gradient(100deg,#B88A3C 0%,#E8CE8E 30%,#B88A3C 55%,#A87A2E 80%,#D8B66A 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:shine 6s linear infinite}
+
+.nav{display:flex;align-items:center;gap:40px;font-size:15px;font-weight:500;color:rgba(251,248,242,.82)}
+.nav a{position:relative}
+.nav a::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--gold-light);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.nav a:hover{color:#fff}
+.nav a:hover::after{transform:scaleX(1)}
+
+.hero{position:relative;min-height:900px;display:flex;align-items:center;padding:150px 0 100px;color:#FBF8F2;overflow:hidden;background:radial-gradient(55% 60% at 76% 48%,rgba(184,138,60,.24),transparent 70%),radial-gradient(40% 40% at 8% 0%,rgba(184,138,60,.16),transparent 70%),#14110D}
+.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(216,182,106,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(216,182,106,.05) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(70% 70% at 70% 45%,#000,transparent 80%);mask-image:radial-gradient(70% 70% at 70% 45%,#000,transparent 80%)}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 18px 8px 14px;border-radius:999px;border:1px solid rgba(216,182,106,.4);font-size:13px;font-weight:500;letter-spacing:.04em;color:var(--gold-light)}
+.dot{display:block;width:8px;height:8px;border-radius:50%;background:var(--gold-light);animation:ping 2.4s ease-out infinite}
+.ln{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.w{display:inline-block;animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.trust{display:flex;align-items:center;gap:8px;font-size:14px;color:rgba(251,248,242,.78)}
+
+.orbit{position:relative;width:min(500px,100%);aspect-ratio:1/1;justify-self:center}
+.ring{position:absolute;border-radius:50%}
+.ring.a{inset:0;border:1px solid rgba(216,182,106,.28)}
+.ring.b{inset:9%;border:1px dashed rgba(216,182,106,.5);animation:spin 50s linear infinite}
+.ring.c{inset:19%;border:1px solid rgba(216,182,106,.2)}
+.sat{position:absolute;inset:0;animation:spin 16s linear infinite}
+.sat.rev{inset:9%;animation:spinr 24s linear infinite}
+.sat i{position:absolute;top:-5px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--gold-light);box-shadow:0 0 18px 2px var(--gold)}
+.glow{position:absolute;inset:16%;border-radius:50%;background:radial-gradient(closest-side,rgba(216,182,106,.4),transparent 72%);animation:pulse 4.5s ease-in-out infinite}
+.mark{position:absolute;left:23%;top:23%;width:54%;height:54%;object-fit:contain;animation:floaty 7s ease-in-out infinite}
+.chipf{position:absolute;display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:500;color:#FBF8F2;background:rgba(251,248,242,.07);border:1px solid rgba(216,182,106,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:floaty 6s ease-in-out infinite}
+.chipf i{display:block;width:8px;height:8px;border-radius:50%;background:var(--gold-light);box-shadow:0 0 10px var(--gold)}
+.mouse{position:absolute;left:50%;bottom:28px;width:24px;height:40px;margin-left:-12px;border:1px solid rgba(216,182,106,.55);border-radius:14px}
+.mouse::after{content:'';position:absolute;left:50%;top:8px;width:3px;height:8px;margin-left:-1.5px;border-radius:3px;background:var(--gold-light);animation:scrolldot 1.8s ease-in-out infinite}
+
+.ticker{height:64px;display:flex;align-items:center;overflow:hidden;color:#14110D;background:linear-gradient(120deg,#B88A3C,#D8B66A 50%,#B88A3C)}
+.marq{display:flex;align-items:center;width:max-content;animation:marq 38s linear infinite}
+.ticker:hover .marq{animation-play-state:paused}
+.marq span{display:flex;align-items:center;font-size:17px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.marq span::after{content:'';display:block;width:8px;height:8px;margin:0 36px;background:#14110D;transform:rotate(45deg)}
+
+.fill{background:linear-gradient(180deg,#14110D 0 50%,rgba(20,17,13,.2) 50% 100%);background-size:100% 200%;background-position:0 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.fc{padding:32px;border-radius:24px;background:var(--sand);border:1px solid var(--line);transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .45s,box-shadow .45s}
+.fc:hover{transform:translateY(-8px);border-color:var(--gold);box-shadow:0 24px 50px rgba(138,100,32,.16)}
+.fc .ic{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#14110D;color:var(--gold-light);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.fc:hover .ic{transform:rotate(360deg)}
+
+.panels{display:flex;gap:16px;height:520px}
+.panel{position:relative;flex:1 1 0;min-width:0;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:30px;border-radius:28px;color:#FBF8F2;border:1px solid rgba(216,182,106,.18);transition:flex .7s cubic-bezier(.2,.7,.2,1)}
+.panel:first-child{flex:2.4 1 0}
+.panels:hover .panel{flex:1 1 0}
+.panels .panel:hover{flex:2.4 1 0}
+.panel .arr{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(216,182,106,.5);color:var(--gold-light);transition:transform .5s cubic-bezier(.2,.7,.2,1),background .4s,color .4s}
+.panel:hover .arr{background:var(--gold);color:#14110D;transform:rotate(45deg)}
+.panel .desc,.panel .tags{width:340px;opacity:0;transform:translateY(14px);transition:opacity .5s .15s,transform .5s .15s}
+.panel:first-child .desc,.panel:first-child .tags{opacity:1;transform:none}
+.panels:hover .panel .desc,.panels:hover .panel .tags{opacity:0;transform:translateY(14px)}
+.panels .panel:hover .desc,.panels .panel:hover .tags{opacity:1;transform:none}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(216,182,106,.5);font-size:13px;color:var(--gold-light)}
+
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.track{position:absolute;left:12.5%;right:12.5%;top:32px;height:2px;background:rgba(216,182,106,.22)}
+.track::after{content:'';position:absolute;top:-2px;left:0;width:140px;height:6px;border-radius:99px;background:linear-gradient(90deg,transparent,var(--gold-light),transparent);animation:travel 5s ease-in-out infinite alternate}
+.step{position:relative;text-align:center}
+.node{position:relative;display:grid;place-items:center;width:64px;height:64px;margin:0 auto;border-radius:50%;border:1px solid var(--gold);background:var(--ink-2);color:var(--gold-light);font-size:20px;font-weight:600;animation:ping 3.2s ease-out infinite}
+
+.scan{position:relative;height:620px;overflow:hidden;border-radius:32px;background:radial-gradient(70% 60% at 50% 40%,#2a2118,#14110D 75%);border:1px solid rgba(216,182,106,.25)}
+.gridbg{position:absolute;inset:0;background-image:linear-gradient(rgba(216,182,106,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(216,182,106,.1) 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:radial-gradient(circle at 50% 45%,#000 30%,transparent 72%);mask-image:radial-gradient(circle at 50% 45%,#000 30%,transparent 72%)}
+.scanline{position:absolute;left:0;right:0;top:-120px;height:120px;background:linear-gradient(180deg,transparent,rgba(216,182,106,.2) 85%,rgba(232,206,142,.9) 100%);border-bottom:1px solid #E8CE8E;animation:scan 4.8s ease-in-out infinite alternate}
+.br{position:absolute;width:30px;height:30px;border:2px solid var(--gold-light);opacity:.8}
+.meter{height:6px;border-radius:99px;overflow:hidden;background:rgba(20,17,13,.1)}
+.meter b{display:block;width:60%;height:100%;border-radius:99px;background:linear-gradient(90deg,#B88A3C,#D8B66A);animation:meter 5s ease-in-out infinite}
+
+.faq details{border-bottom:1px solid #D9CDB6}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 0;list-style:none;cursor:pointer;font-size:20px;font-weight:500;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq .pm{position:relative;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid #CFC1A6;transition:background .3s,border-color .3s}
+.faq .pm::before,.faq .pm::after{content:'';position:absolute;left:50%;top:50%;width:14px;height:2px;margin:-1px 0 0 -7px;background:#14110D;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.faq .pm::after{transform:rotate(90deg)}
+.faq details[open] .pm{background:var(--gold);border-color:var(--gold)}
+.faq details[open] .pm::after{transform:rotate(0deg)}
+.faq details p{margin:-6px 0 0;padding:0 64px 28px 0;font-size:16px;line-height:1.6;color:var(--muted);animation:faqin .45s cubic-bezier(.2,.7,.2,1)}
+
+.ctap{position:relative;overflow:hidden;min-height:440px;padding:72px;border-radius:40px;color:#14110D;background:linear-gradient(120deg,#B88A3C,#D8B66A,#B88A3C,#E8CE8E);background-size:300% 300%;animation:gradmove 12s ease infinite}
+.ctamark{position:absolute;right:-40px;bottom:-60px;width:460px;opacity:.16;filter:brightness(0);animation:floaty 9s ease-in-out infinite}
+
+.wm{height:210px;overflow:hidden;font-size:280px;line-height:.82;font-weight:800;letter-spacing:-.02em;text-align:center;white-space:nowrap;background:linear-gradient(100deg,rgba(184,138,60,.1),rgba(232,206,142,.5),rgba(184,138,60,.1));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:1.5px rgba(216,182,106,.55);animation:shine 9s linear infinite}
+.flinks{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:15px;color:rgba(251,248,242,.86)}
+.flinks a:hover{color:var(--gold-light)}
+
+@keyframes rise{
+from{transform:translateY(112%)}
+}
+@keyframes fadeup{
+from{opacity:0;transform:translateY(24px)}
+}
+@keyframes shine{
+to{background-position:-250% 0}
+}
+@keyframes spin{
+to{transform:rotate(360deg)}
+}
+@keyframes spinr{
+to{transform:rotate(-360deg)}
+}
+@keyframes floaty{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-14px)}
+}
+@keyframes pulse{
+0%,100%{opacity:.55;transform:scale(1)}
+50%{opacity:1;transform:scale(1.08)}
+}
+@keyframes marq{
+to{transform:translateX(-50%)}
+}
+@keyframes travel{
+from{left:0}
+to{left:calc(100% - 140px)}
+}
+@keyframes ping{
+0%{box-shadow:0 0 0 0 rgba(216,182,106,.5)}
+70%,100%{box-shadow:0 0 0 18px rgba(216,182,106,0)}
+}
+@keyframes scan{
+from{top:-120px}
+to{top:100%}
+}
+@keyframes meter{
+0%,100%{width:48%}
+50%{width:90%}
+}
+@keyframes gradmove{
+0%,100%{background-position:0% 50%}
+50%{background-position:100% 50%}
+}
+@keyframes scrolldot{
+0%{transform:translateY(0);opacity:0}
+30%{opacity:1}
+100%{transform:translateY(16px);opacity:0}
+}
+@keyframes faqin{
+from{opacity:0;transform:translateY(-8px)}
+}
+@keyframes rv{
+from{opacity:0;transform:translateY(40px)}
+}
+@keyframes fillup{
+from{background-position:0 100%}
+}
+
+@supports (animation-timeline: view()){
+.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+.fill{animation:fillup linear both;animation-timeline:view();animation-range:entry 10% cover 45%}
+}
+
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none !important;transition:none !important}
+}
+
+@media (max-width:1000px){
+.nav{display:none}
+.hero{padding:130px 0 90px}
+.hero-grid,.about-grid,.map-grid,.faq-grid{grid-template-columns:minmax(0,1fr) !important;gap:48px !important}
+.hero-h1{font-size:13vw !important;line-height:.98 !important}
+.h2{font-size:38px;line-height:1.1}
+.fcards{grid-template-columns:minmax(0,1fr) !important}
+.panels{flex-direction:column;height:auto}
+.panel,.panel:first-child,.panels:hover .panel,.panels .panel:hover{flex:none;min-height:260px}
+.panel .desc,.panel .tags,.panels:hover .panel .desc,.panels:hover .panel .tags{opacity:1;transform:none;width:auto}
+.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:48px}
+.track{display:none}
+.scan{height:440px}
+.ctap{padding:36px}
+.cta-h{font-size:44px !important;line-height:1.05 !important}
+.fcols{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.wm{font-size:22vw;height:auto;line-height:1}
+.faq details p{padding-right:0}
+}
+</style>
+</helmet>
+
+<div style="position:relative;width:100%;min-height:6450px;display:flex;flex-direction:column;background:#FBF8F2;font-family:'Figtree',sans-serif;color:#14110D">
+
+<!-- HERO -->
+<section class="hero">
+  <header style="position:absolute;top:0;left:0;right:0;z-index:5">
+    <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:24px;height:104px">
+      <a href="#" style="display:flex;align-items:center;gap:12px">
+        <img src="./assets/c334e950b42ba58b44bab811ea44f345.png" alt="" width="46" height="46" style="display:block;width:46px;height:46px;object-fit:contain">
+        <span class="gold-text" style="font-size:26px;line-height:1;font-weight:800;letter-spacing:.04em">SKIN-IQ</span>
+      </a>
+      <nav class="nav">
+        <a href="#treatments">Treatments</a>
+        <a href="#method">Method</a>
+        <a href="#mapping">Skin mapping</a>
+        <a href="#faq">FAQ</a>
+        <a href="#book">Contact</a>
+      </nav>
+      <a class="btn btn-gold" href="#book" style="height:46px;padding:0 22px;font-size:14px">Book a consultation</a>
+    </div>
+  </header>
+
+  <div class="wrap hero-grid" style="position:relative;display:grid;grid-template-columns:minmax(0,1fr) 500px;gap:24px;align-items:center">
+    <div>
+      <span class="pill" style="animation:fadeup .8s .05s both"><i class="dot"></i>Clinical skin care &amp; aesthetics</span>
+      <h1 class="hero-h1" style="margin:28px 0 0;font-size:92px;line-height:94px;font-weight:500;letter-spacing:-.035em">
+        <span class="ln"><span class="w" style="animation-delay:.15s">Intelligent</span></span>
+        <span class="ln"><span class="w" style="animation-delay:.3s">care for</span></span>
+        <span class="ln"><span class="w" style="animation-delay:.45s"><span class="gold-text">beautiful skin.</span></span></span>
+      </h1>
+      <p style="max-width:520px;margin:32px 0 0;font-size:19px;line-height:1.6;color:rgba(251,248,242,.74);animation:fadeup .9s .7s both">SKIN-IQ is built around one idea: look closely first, then treat only what your skin actually needs.</p>
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:36px;animation:fadeup .9s .85s both">
+        <a class="btn btn-gold" href="#book">Book a consultation <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+        <a class="btn btn-ghost" href="#treatments">Explore treatments</a>
+      </div>
+      <div style="display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-top:44px;animation:fadeup .9s 1s both">
+        <span class="trust"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D8B66A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Medical-led plans</span>
+        <span class="trust"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D8B66A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Natural-looking results</span>
+        <span class="trust"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D8B66A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Follow-up care</span>
+      </div>
+    </div>
+
+    <div class="orbit" style="animation:fadeup 1.2s .3s both">
+      <div class="ring a"></div>
+      <div class="ring b"></div>
+      <div class="ring c"></div>
+      <div class="sat"><i></i></div>
+      <div class="sat rev"><i></i></div>
+      <div class="glow"></div>
+      <img class="mark" src="./assets/c334e950b42ba58b44bab811ea44f345.png" alt="SKIN-IQ mark">
+      <span class="chipf" style="top:10%;left:-4%"><i></i>Hydration</span>
+      <span class="chipf" style="top:24%;right:-6%;animation-delay:-1.5s"><i></i>Texture</span>
+      <span class="chipf" style="bottom:20%;left:-8%;animation-delay:-3s"><i></i>Tone</span>
+      <span class="chipf" style="bottom:7%;right:0;animation-delay:-4.5s"><i></i>Elasticity</span>
+    </div>
+  </div>
+  <div class="mouse" aria-hidden="true"></div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="marq">
+    <span>Dermal fillers</span><span>Injectables</span><span>Laser</span><span>HydraFacial</span><span>Microneedling</span><span>Skin boosters</span><span>Chemical peels</span><span>Facial mapping</span>
+    <span>Dermal fillers</span><span>Injectables</span><span>Laser</span><span>HydraFacial</span><span>Microneedling</span><span>Skin boosters</span><span>Chemical peels</span><span>Facial mapping</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section style="padding:130px 0 120px;background:#FBF8F2">
+  <div class="wrap">
+    <div class="about-grid" style="display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:80px;align-items:start">
+      <div>
+        <span class="eyebrow rv"><i></i>About SKIN-IQ</span>
+        <p class="fill" style="margin:28px 0 0;font-size:46px;line-height:56px;font-weight:500;letter-spacing:-.025em">We look closely before we treat. Every plan blends medical precision with an artist’s eye, so your results are balanced, natural and entirely yours.</p>
+        <a class="btn btn-ink rv" href="#method" style="margin-top:40px">How we work <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+      </div>
+      <div class="rv" style="position:relative;width:240px;height:240px">
+        <svg viewBox="0 0 240 240" width="240" height="240" aria-hidden="true" style="position:absolute;inset:0;animation:spin 22s linear infinite">
+          <defs><path id="skiniq-circ" d="M120,120 m-100,0 a100,100 0 1,1 200,0 a100,100 0 1,1 -200,0"></path></defs>
+          <text font-size="14" font-weight="600" fill="#8A6420"><textPath href="#skiniq-circ" textLength="618" lengthAdjust="spacing">SKIN-IQ · INTELLIGENT SKIN CARE · SKIN-IQ · INTELLIGENT SKIN CARE ·</textPath></text>
+        </svg>
+        <img src="./assets/c334e950b42ba58b44bab811ea44f345.png" alt="" style="position:absolute;left:50%;top:50%;width:104px;height:104px;margin:-52px 0 0 -52px;object-fit:contain">
+      </div>
+    </div>
+
+    <div class="fcards rv" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:88px">
+      <article class="fc">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.1 7.5 9.5 4.4-1.4 7.5-4.9 7.5-9.5V6L12 3z"></path><path d="m8.5 12 2.5 2.5 4.5-5"></path></svg></span>
+        <h3 style="margin:28px 0 10px;font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-.02em">Medical-led</h3>
+        <p style="margin:0;font-size:15px;line-height:1.6;color:var(--muted)">Every plan is designed and reviewed by qualified clinicians, never by a sales script.</p>
+      </article>
+      <article class="fc">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"></path></svg></span>
+        <h3 style="margin:28px 0 10px;font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-.02em">Natural-looking</h3>
+        <p style="margin:0;font-size:15px;line-height:1.6;color:var(--muted)">Subtle, balanced results that leave you looking rested and still entirely like you.</p>
+      </article>
+      <article class="fc">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></span>
+        <h3 style="margin:28px 0 10px;font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-.02em">Personal from day one</h3>
+        <p style="margin:0;font-size:15px;line-height:1.6;color:var(--muted)">Clear plans, honest pricing and follow-up care that fits your skin and your life.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- TREATMENTS -->
+<section id="treatments" style="padding:110px 0;background:#F4EDE0">
+  <div class="wrap">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap">
+      <div>
+        <span class="eyebrow rv"><i></i>Treatments</span>
+        <h2 class="h2 rv" style="margin-top:18px">Care, tailored to your skin.</h2>
+      </div>
+      <a class="btn btn-ink rv" href="#book" style="height:48px;font-size:14px">View all treatments <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+    </div>
+
+    <div class="panels rv" style="margin-top:56px">
+      <article class="panel" style="background:radial-gradient(120% 90% at 90% 0%,rgba(184,138,60,.55),transparent 62%),linear-gradient(165deg,#2e2418,#14110D)">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <span style="font-size:15px;font-weight:600;letter-spacing:.14em;color:var(--gold-light)">01</span>
+          <span class="arr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></span>
+        </div>
+        <div>
+          <h3 style="margin:0 0 14px;font-size:30px;line-height:1.1;font-weight:500;letter-spacing:-.02em">Dermal Fillers</h3>
+          <p class="desc" style="margin:0 0 20px;font-size:15px;line-height:1.55;color:rgba(251,248,242,.8)">Restore volume and balance to lips, cheeks, chin and jawline.</p>
+          <div class="tags"><span>Lip filler</span><span>Cheek filler</span><span>Jawline</span><span>Tear trough</span></div>
+        </div>
+      </article>
+      <article class="panel" style="background:radial-gradient(120% 90% at 10% 0%,rgba(216,182,106,.4),transparent 62%),linear-gradient(165deg,#251c13,#14110D)">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <span style="font-size:15px;font-weight:600;letter-spacing:.14em;color:var(--gold-light)">02</span>
+          <span class="arr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></span>
+        </div>
+        <div>
+          <h3 style="margin:0 0 14px;font-size:30px;line-height:1.1;font-weight:500;letter-spacing:-.02em">Injectables</h3>
+          <p class="desc" style="margin:0 0 20px;font-size:15px;line-height:1.55;color:rgba(251,248,242,.8)">Soften fine lines and prevent new ones while keeping your natural expression.</p>
+          <div class="tags"><span>Botox</span><span>Dysport</span><span>Jeuveau</span><span>Xeomin</span></div>
+        </div>
+      </article>
+      <article class="panel" style="background:radial-gradient(110% 90% at 80% 100%,rgba(184,138,60,.5),transparent 60%),linear-gradient(165deg,#30251a,#171310)">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <span style="font-size:15px;font-weight:600;letter-spacing:.14em;color:var(--gold-light)">03</span>
+          <span class="arr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></span>
+        </div>
+        <div>
+          <h3 style="margin:0 0 14px;font-size:30px;line-height:1.1;font-weight:500;letter-spacing:-.02em">Skin &amp; Laser</h3>
+          <p class="desc" style="margin:0 0 20px;font-size:15px;line-height:1.55;color:rgba(251,248,242,.8)">Even out tone, refine texture and fade pigmentation, safe for every skin type.</p>
+          <div class="tags"><span>Microneedling</span><span>Laser resurfacing</span><span>Peels</span><span>HydraFacial</span></div>
+        </div>
+      </article>
+      <article class="panel" style="background:radial-gradient(110% 90% at 20% 100%,rgba(216,182,106,.38),transparent 60%),linear-gradient(165deg,#2a2016,#14110D)">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <span style="font-size:15px;font-weight:600;letter-spacing:.14em;color:var(--gold-light)">04</span>
+          <span class="arr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></span>
+        </div>
+        <div>
+          <h3 style="margin:0 0 14px;font-size:30px;line-height:1.1;font-weight:500;letter-spacing:-.02em">Facial Mapping</h3>
+          <p class="desc" style="margin:0 0 20px;font-size:15px;line-height:1.55;color:rgba(251,248,242,.8)">A personal treatment plan built from your face, history and goals.</p>
+          <div class="tags"><span>Consultation</span><span>Skin analysis</span><span>Treatment plan</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section id="method" style="padding:120px 0;background:radial-gradient(50% 60% at 50% 0%,rgba(184,138,60,.2),transparent 70%),#14110D;color:#FBF8F2">
+  <div class="wrap">
+    <div style="text-align:center">
+      <span class="eyebrow dk rv"><i></i>How it works<i></i></span>
+      <h2 class="h2 rv" style="margin-top:18px">Your first visit, step by step.</h2>
+    </div>
+    <div class="steps rv" style="margin-top:80px">
+      <div class="track" aria-hidden="true"></div>
+      <div class="step">
+        <div class="node">01</div>
+        <h3 style="margin:28px 0 12px;font-size:22px;line-height:1.2;font-weight:600;letter-spacing:-.01em">Tell us your goals</h3>
+        <p style="margin:0 auto;max-width:240px;font-size:15px;line-height:1.6;color:rgba(251,248,242,.72)">A short online assessment about your skin, history and what you want to change.</p>
+      </div>
+      <div class="step">
+        <div class="node" style="animation-delay:.8s">02</div>
+        <h3 style="margin:28px 0 12px;font-size:22px;line-height:1.2;font-weight:600;letter-spacing:-.01em">Meet your specialist</h3>
+        <p style="margin:0 auto;max-width:240px;font-size:15px;line-height:1.6;color:rgba(251,248,242,.72)">A one-to-one consultation and skin mapping with a qualified provider.</p>
+      </div>
+      <div class="step">
+        <div class="node" style="animation-delay:1.6s">03</div>
+        <h3 style="margin:28px 0 12px;font-size:22px;line-height:1.2;font-weight:600;letter-spacing:-.01em">Your personal plan</h3>
+        <p style="margin:0 auto;max-width:240px;font-size:15px;line-height:1.6;color:rgba(251,248,242,.72)">Clear treatment, pricing and timeline. No pressure, no packages.</p>
+      </div>
+      <div class="step">
+        <div class="node" style="animation-delay:2.4s">04</div>
+        <h3 style="margin:28px 0 12px;font-size:22px;line-height:1.2;font-weight:600;letter-spacing:-.01em">Treat &amp; follow up</h3>
+        <p style="margin:0 auto;max-width:240px;font-size:15px;line-height:1.6;color:rgba(251,248,242,.72)">Treatment in a calm room, then a check-in to review how your skin responds.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKIN MAPPING -->
+<section id="mapping" style="padding:120px 0;background:#FBF8F2">
+  <div class="wrap map-grid" style="display:grid;grid-template-columns:minmax(0,1fr) 560px;gap:96px;align-items:center">
+    <div>
+      <span class="eyebrow rv"><i></i>Skin mapping</span>
+      <h2 class="h2 rv" style="margin-top:20px">See what your skin is telling you.</h2>
+      <p class="rv" style="max-width:480px;margin:24px 0 0;font-size:17px;line-height:1.6;color:var(--muted)">Every plan starts with a close look at your skin: how it holds water, how it feels, how evenly it reflects light and how well it bounces back. Your provider turns that picture into a plan that fits you.</p>
+      <div class="rv" style="display:flex;flex-direction:column;gap:22px;max-width:480px;margin-top:36px">
+        <div>
+          <div style="display:flex;justify-content:space-between;gap:16px;margin-bottom:10px;font-size:15px;font-weight:600"><span>Hydration</span><span style="font-size:13px;font-weight:500;color:var(--muted)">How well skin holds water</span></div>
+          <div class="meter"><b style="animation-duration:5.2s"></b></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;gap:16px;margin-bottom:10px;font-size:15px;font-weight:600"><span>Texture</span><span style="font-size:13px;font-weight:500;color:var(--muted)">Smoothness and pore refinement</span></div>
+          <div class="meter"><b style="animation-duration:6.4s;animation-delay:-1.2s"></b></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;gap:16px;margin-bottom:10px;font-size:15px;font-weight:600"><span>Tone</span><span style="font-size:13px;font-weight:500;color:var(--muted)">Evenness and pigmentation</span></div>
+          <div class="meter"><b style="animation-duration:4.6s;animation-delay:-2.4s"></b></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;gap:16px;margin-bottom:10px;font-size:15px;font-weight:600"><span>Elasticity</span><span style="font-size:13px;font-weight:500;color:var(--muted)">Firmness and bounce</span></div>
+          <div class="meter"><b style="animation-duration:7s;animation-delay:-3.1s"></b></div>
+        </div>
+        <p style="margin:0;font-size:12px;color:var(--muted)">Illustrative preview. Your real skin mapping is reviewed with you in clinic.</p>
+      </div>
+      <a class="btn btn-ink rv" href="#book" style="margin-top:36px">Book a skin mapping <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+    </div>
+
+    <div class="scan rv">
+      <div class="gridbg"></div>
+      <div class="glow" style="inset:14%"></div>
+      <img src="./assets/c334e950b42ba58b44bab811ea44f345.png" alt="" style="position:absolute;left:50%;top:50%;width:340px;height:340px;margin:-170px 0 0 -170px;object-fit:contain;animation:floaty 8s ease-in-out infinite">
+      <div class="scanline"></div>
+      <div class="br" style="left:28px;top:28px;border-right:0;border-bottom:0;border-top-left-radius:8px"></div>
+      <div class="br" style="right:28px;top:28px;border-left:0;border-bottom:0;border-top-right-radius:8px"></div>
+      <div class="br" style="left:28px;bottom:28px;border-right:0;border-top:0;border-bottom-left-radius:8px"></div>
+      <div class="br" style="right:28px;bottom:28px;border-left:0;border-top:0;border-bottom-right-radius:8px"></div>
+      <span class="chipf" style="left:36px;top:96px"><i></i>Hydration</span>
+      <span class="chipf" style="right:36px;top:150px;animation-delay:-1.5s"><i></i>Texture</span>
+      <span class="chipf" style="left:36px;bottom:150px;animation-delay:-3s"><i></i>Tone</span>
+      <span class="chipf" style="right:36px;bottom:96px;animation-delay:-4.5s"><i></i>Elasticity</span>
+      <div style="position:absolute;left:0;right:0;bottom:30px;text-align:center;font-size:12px;font-weight:600;letter-spacing:.2em;color:var(--gold-light)">SCANNING…</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding:120px 0;background:#F4EDE0">
+  <div class="wrap faq-grid" style="display:grid;grid-template-columns:360px minmax(0,1fr);gap:93px;align-items:start">
+    <div style="display:flex;flex-direction:column;align-items:flex-start">
+      <span class="eyebrow rv"><i></i>FAQ</span>
+      <h2 class="h2 rv" style="margin-top:18px">Questions, answered.</h2>
+      <p class="rv" style="max-width:300px;margin:20px 0 28px;font-size:16px;line-height:1.55;color:var(--muted)">Can’t find what you’re looking for? Our team replies within one business day.</p>
+      <a class="btn btn-ink rv" href="#book" style="height:48px;font-size:14px">Talk to our team <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+    </div>
+    <div class="faq rv" style="border-top:1px solid #D9CDB6">
+      <details name="faq" open="">
+        <summary>What treatments does SKIN-IQ offer?<span class="pm" aria-hidden="true"></span></summary>
+        <p>We offer injectables, dermal fillers, laser and skin treatments, and personalised skin mapping. Every service is tailored to your individual skin concerns and goals.</p>
+      </details>
+      <details name="faq">
+        <summary>How do I know which treatment is right for me?<span class="pm" aria-hidden="true"></span></summary>
+        <p>Start with a consultation. Your provider maps your skin, listens to your goals and recommends only what you need, nothing more.</p>
+      </details>
+      <details name="faq">
+        <summary>Are aesthetic treatments safe?<span class="pm" aria-hidden="true"></span></summary>
+        <p>Treatments are performed by qualified providers using approved products and sterile protocols. We review your medical history before every plan.</p>
+      </details>
+      <details name="faq">
+        <summary>How long do treatment results last?<span class="pm" aria-hidden="true"></span></summary>
+        <p>It depends on the treatment. Some results last a few months, others longer, and skin treatments build over a series of visits. Your provider will explain what to expect.</p>
+      </details>
+      <details name="faq">
+        <summary>Is there any downtime after treatment?<span class="pm" aria-hidden="true"></span></summary>
+        <p>Many injectables have little to none. Laser and deeper skin treatments can mean a few days of redness or peeling, and we explain aftercare before you leave.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="book" style="padding:60px 0 60px;background:#FBF8F2">
+  <div class="wrap">
+    <div class="ctap rv">
+      <img class="ctamark" src="./assets/c334e950b42ba58b44bab811ea44f345.png" alt="">
+      <span class="eyebrow" style="color:#14110D"><i></i>Book your visit</span>
+      <h2 class="cta-h" style="position:relative;max-width:760px;margin:24px 0 0;font-size:80px;line-height:82px;font-weight:500;letter-spacing:-.035em">Your most confident skin starts here.</h2>
+      <p style="position:relative;max-width:480px;margin:24px 0 0;font-size:18px;line-height:1.55;color:#2a2116">Book a consultation and we’ll map your skin, talk through your goals and build a plan that is yours alone.</p>
+      <a class="btn btn-ink" href="#" style="position:relative;margin-top:36px">Book a consultation <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="position:relative;flex:1;display:flex;flex-direction:column;padding-top:100px;overflow:hidden;background:#14110D;color:#FBF8F2">
+  <div class="wrap">
+    <div class="fcols" style="display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:48px">
+      <div>
+        <img src="./assets/fe806716b22fd15cb1de06b324b668de.png" alt="SKIN-IQ" style="display:block;width:190px;height:auto">
+        <p style="max-width:280px;margin:24px 0 0;font-size:15px;line-height:1.6;color:rgba(251,248,242,.78)">Intelligent skin care and aesthetics. Look closely, treat only what your skin needs.</p>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--gold-light)">TREATMENTS</div>
+        <ul class="flinks"><li><a href="#treatments">Dermal fillers</a></li><li><a href="#treatments">Injectables</a></li><li><a href="#treatments">Skin &amp; laser</a></li><li><a href="#mapping">Facial mapping</a></li></ul>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--gold-light)">CLINIC</div>
+        <ul class="flinks"><li><a href="#">About</a></li><li><a href="#method">How it works</a></li><li><a href="#faq">FAQ</a></li><li><a href="#">Privacy policy</a></li></ul>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--gold-light)">CONTACT</div>
+        <ul class="flinks"><li>[Clinic address]</li><li>[Phone number]</li><li>[Email address]</li><li>[Opening hours]</li></ul>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:72px;padding-top:24px;border-top:1px solid rgba(216,182,106,.22);font-size:13px;color:rgba(251,248,242,.66)">
+      <span>© 2026 SKIN-IQ. All rights reserved.</span>
+      <span>Privacy · Terms</span>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:auto;padding-top:48px">
+    <div class="wm" aria-hidden="true">SKIN-IQ</div>
+  </div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6450}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

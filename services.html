@@ -1,0 +1,988 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services | Skin IQ Clinic Bahria Town Rawalpindi</title>
+<meta name="description" content="Explore advanced skin, hair, aesthetic, dental and physiotherapy treatments at Skin IQ Clinic in Bahria Town, Rawalpindi. HydraFacial, Botox, Laser Hair Removal, PRP, and Dental Care.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700&amp;display=swap">
+<style>
+:root{
+  --gold:#B88A3C;
+  --gold-light:#D8B66A;
+  --gold-pale:#F0E2C2;
+  --gold-deep:#8A6420;
+  --ink:#14110D;
+  --ink-2:#1D1812;
+  --ivory:#FBF8F2;
+  --sand:#F4EDE0;
+  --line:#E4D9C4;
+  --muted:#5C5242;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:'Manrope',sans-serif;
+  font-weight:400;
+  color:#14110D;
+  background:#FBF8F2;
+  -webkit-font-smoothing:antialiased;
+  letter-spacing:-0.01em;
+  overflow-x:hidden;
+}
+
+h1,h2,h3,h4{font-family:'Manrope',sans-serif;font-weight:500}
+p{font-family:'Manrope',sans-serif;font-weight:400}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1240px,calc(100% - 48px));margin-inline:auto}
+
+/* BUTTONS */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  height:52px;
+  padding:0 26px;
+  border-radius:999px;
+  font-size:14.5px;
+  font-weight:600;
+  font-family:'Manrope',sans-serif;
+  white-space:nowrap;
+  transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,background .3s,border-color .3s;
+  cursor:pointer;
+  border:none;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{
+  background:linear-gradient(135deg,#D8B66A 0%,#B88A3C 60%,#8A6420 100%);
+  color:#14110D;
+  box-shadow:0 8px 24px rgba(184,138,60,.28);
+}
+.btn-gold:hover{box-shadow:0 12px 34px rgba(184,138,60,.45)}
+.btn-ink{
+  background:#14110D;
+  color:#FBF8F2;
+  border:1px solid rgba(216,182,106,.3);
+}
+.btn-ink:hover{
+  background:#262019;
+  border-color:var(--gold);
+  box-shadow:0 8px 24px rgba(20,17,13,.25);
+}
+.btn-ghost{
+  background:transparent;
+  color:#14110D;
+  border:1px solid #CFC4AF;
+}
+.btn-ghost:hover{
+  background:var(--sand);
+  border-color:#B88A3C;
+}
+
+/* TYPOGRAPHY */
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  margin:0;
+  font-size:12.5px;
+  line-height:18px;
+  font-weight:600;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--gold-deep);
+  font-family:'Manrope',sans-serif;
+}
+.eyebrow i{display:block;width:26px;height:1.5px;background:currentColor}
+
+.gold-text{
+  background:linear-gradient(135deg,#E0C27E 0%,#B88A3C 55%,#8A6420 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  display:inline;
+}
+
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  height:32px;
+  padding:0 14px;
+  border-radius:999px;
+  background:var(--sand);
+  border:1px solid var(--line);
+  font-size:12px;
+  font-weight:500;
+}
+.pill .dot{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--gold);
+}
+
+.pill-loc{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:4px 12px;
+  border-radius:999px;
+  background:rgba(184,138,60,.12);
+  border:1px solid rgba(184,138,60,.3);
+  font-size:12px;
+  font-weight:600;
+  color:var(--gold-deep);
+}
+.pill-loc .dot{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#25D366;
+  box-shadow:0 0 0 2px rgba(37,211,102,.2);
+}
+
+/* HEADER */
+.header{
+  position:sticky;
+  top:0;
+  z-index:90;
+  background:rgba(251,248,242,.92);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(228,217,196,.7);
+}
+.nav{display:flex;align-items:center;gap:24px;font-size:14.5px;font-weight:500}
+.nav a{position:relative;padding:6px 0;color:var(--ink);transition:color .2s}
+.nav a:hover{color:var(--gold-deep)}
+.nav a.active{color:var(--gold-deep);font-weight:600}
+.nav a.active::after{
+  content:'';
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:100%;
+  height:2px;
+  background:var(--gold);
+  border-radius:2px;
+}
+
+/* ANIMATIONS */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes gradmove{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes shine{to{background-position:-250% 0}}
+
+/* HERO */
+.services-hero{
+  padding:90px 0 60px;
+  background:radial-gradient(ellipse at 85% 20%,rgba(216,182,106,.15) 0%,transparent 65%),linear-gradient(180deg,#FBF8F2 0%,#F5ECE0 100%);
+  position:relative;
+  border-bottom:1px solid var(--line);
+}
+.hero-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 260px;
+  gap:48px;
+  align-items:center;
+}
+.hero-h1{
+  font-size:clamp(44px,6vw,76px);
+  line-height:1.02;
+  font-weight:500;
+  letter-spacing:-.035em;
+  margin:18px 0 20px;
+}
+
+/* QUICK DEPARTMENTS PILLS */
+.quick-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:28px;
+}
+.quick-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  height:36px;
+  padding:0 14px;
+  border-radius:999px;
+  background:#FFFFFF;
+  border:1px solid var(--line);
+  font-size:13px;
+  font-weight:500;
+  color:var(--ink);
+  transition:all .25s ease;
+}
+.quick-tag:hover{
+  border-color:var(--gold);
+  background:var(--sand);
+  transform:translateY(-2px);
+}
+
+/* ACCORDION PANELS (TO-THE-POINT ANIMATION) */
+.accordion-section{
+  padding:80px 0 90px;
+  background:#14110D;
+  color:#FBF8F2;
+  position:relative;
+}
+.panels{display:flex;gap:16px;height:520px;margin-top:40px}
+.panel{
+  position:relative;
+  flex:1 1 0;
+  min-width:0;
+  overflow:hidden;
+  border-radius:28px;
+  color:#FBF8F2;
+  border:1px solid rgba(216,182,106,.24);
+  transition:flex .7s cubic-bezier(.2,.7,.2,1);
+  box-shadow:0 12px 30px rgba(0,0,0,.35);
+  cursor:pointer;
+}
+.panel:first-child{flex:2.6 1 0}
+.panels:hover .panel{flex:1 1 0}
+.panels .panel:hover{flex:2.6 1 0}
+
+.panel-bg{
+  position:absolute;
+  inset:0;
+  background-size:cover;
+  background-position:center;
+  transition:transform .8s cubic-bezier(.2,.7,.2,1);
+  z-index:0;
+}
+.panel:hover .panel-bg{transform:scale(1.07)}
+.panel-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,rgba(20,17,13,.35) 0%,rgba(20,17,13,.75) 55%,rgba(20,17,13,.95) 100%);
+  z-index:1;
+}
+.panel-content{
+  position:relative;
+  z-index:2;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:30px;
+}
+.panel .arr{
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  border:1px solid rgba(216,182,106,.5);
+  color:var(--gold-light);
+  background:rgba(20,17,13,.4);
+  backdrop-filter:blur(6px);
+  transition:transform .5s cubic-bezier(.2,.7,.2,1),background .4s,color .4s;
+}
+.panel:hover .arr{background:var(--gold);color:#14110D;transform:rotate(45deg)}
+.panel .desc,.panel .tags{
+  width:340px;
+  max-width:100%;
+  opacity:0;
+  transform:translateY(14px);
+  transition:opacity .5s .15s,transform .5s .15s;
+}
+.panel:first-child .desc,.panel:first-child .tags{opacity:1;transform:none}
+.panels:hover .panel .desc,.panels:hover .panel .tags{opacity:0;transform:translateY(14px)}
+.panels .panel:hover .desc,.panels .panel:hover .tags{opacity:1;transform:none}
+
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{
+  display:inline-flex;
+  align-items:center;
+  height:32px;
+  padding:0 12px;
+  border-radius:999px;
+  border:1px solid rgba(216,182,106,.5);
+  font-size:12.5px;
+  color:var(--gold-light);
+  background:rgba(20,17,13,.5);
+  backdrop-filter:blur(4px);
+}
+
+/* FILTER TABS */
+.filter-bar{
+  position:sticky;
+  top:78px;
+  z-index:80;
+  background:rgba(251,248,242,.96);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  padding:14px 0;
+}
+.filter-track{
+  display:flex;
+  gap:10px;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.filter-track::-webkit-scrollbar{display:none}
+
+.f-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  height:42px;
+  padding:0 18px;
+  border-radius:999px;
+  font-family:'Manrope',sans-serif;
+  font-size:13.5px;
+  font-weight:500;
+  white-space:nowrap;
+  background:#FFFFFF;
+  border:1px solid #D8CDBA;
+  color:var(--ink);
+  cursor:pointer;
+  transition:all .25s ease;
+}
+.f-btn .badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:20px;
+  height:20px;
+  padding:0 6px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:700;
+  background:rgba(20,17,13,.06);
+  color:var(--muted);
+}
+.f-btn:hover{border-color:var(--gold);background:var(--sand)}
+.f-btn.active{
+  background:var(--ink);
+  color:#FBF8F2;
+  border-color:var(--ink);
+  font-weight:600;
+}
+.f-btn.active .badge{
+  background:rgba(251,248,242,.2);
+  color:#FBF8F2;
+}
+
+/* COMPACT GRID */
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(4, minmax(0,1fr));
+  gap:24px;
+  margin-top:40px;
+}
+.srv-card{
+  background:#FFFFFF;
+  border:1px solid var(--line);
+  border-radius:20px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s;
+}
+.srv-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 16px 36px rgba(20,17,13,.08);
+  border-color:var(--gold);
+}
+.srv-thumb{
+  position:relative;
+  width:100%;
+  aspect-ratio:16/10;
+  overflow:hidden;
+  background:var(--sand);
+}
+.srv-thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .6s cubic-bezier(.2,.7,.2,1);
+}
+.srv-card:hover .srv-thumb img{transform:scale(1.06)}
+.srv-badge{
+  position:absolute;
+  top:12px;
+  left:12px;
+  background:rgba(20,17,13,.82);
+  backdrop-filter:blur(6px);
+  color:#FBF8F2;
+  padding:3px 10px;
+  border-radius:999px;
+  font-size:10.5px;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+}
+
+.srv-body{
+  padding:22px 20px 20px;
+  display:flex;
+  flex-direction:column;
+  flex-grow:1;
+}
+.srv-title{
+  font-size:19px;
+  line-height:1.24;
+  font-weight:600;
+  letter-spacing:-.015em;
+  margin:0 0 8px;
+}
+.srv-summary{
+  font-size:13.5px;
+  line-height:1.55;
+  color:var(--muted);
+  margin:0 0 16px;
+  flex-grow:1;
+}
+.srv-link{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:13px;
+  font-weight:600;
+  color:var(--gold-deep);
+  transition:color .2s;
+  padding-top:14px;
+  border-top:1px solid #EFE6D6;
+}
+.srv-link:hover{color:var(--ink)}
+
+/* EXACT HOME CTA */
+.ctap{
+  position:relative;
+  overflow:hidden;
+  min-height:440px;
+  padding:72px;
+  border-radius:40px;
+  color:#14110D;
+  background:linear-gradient(120deg,#B88A3C,#D8B66A,#B88A3C,#E8CE8E);
+  background-size:300% 300%;
+  animation:gradmove 12s ease infinite;
+}
+.ctamark{
+  position:absolute;
+  right:-40px;
+  bottom:-60px;
+  width:460px;
+  opacity:.16;
+  filter:brightness(0);
+  animation:floaty 9s ease-in-out infinite;
+}
+.cta-h{
+  position:relative;
+  max-width:760px;
+  margin:24px 0 0;
+  font-size:80px;
+  line-height:82px;
+  font-weight:500;
+  letter-spacing:-.035em;
+}
+
+/* EXACT HOME FOOTER */
+.wm{
+  height:210px;
+  overflow:hidden;
+  font-size:280px;
+  line-height:.82;
+  font-weight:800;
+  letter-spacing:-.02em;
+  text-align:center;
+  white-space:nowrap;
+  background:linear-gradient(100deg,rgba(184,138,60,.1),rgba(232,206,142,.5),rgba(184,138,60,.1));
+  background-size:250% 100%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  -webkit-text-stroke:1.5px rgba(216,182,106,.55);
+  animation:shine 9s linear infinite;
+}
+.flinks{
+  list-style:none;
+  margin:18px 0 0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  font-size:15px;
+  color:rgba(251,248,242,.86);
+}
+.flinks a:hover{color:var(--gold-light)}
+
+/* RESPONSIVE */
+@media (max-width: 1024px){
+  .hero-layout{grid-template-columns:1fr}
+  .panels{flex-direction:column;height:auto}
+  .panel,.panel:first-child,.panels:hover .panel,.panels .panel:hover{flex:none;min-height:280px}
+  .panel .desc,.panel .tags,.panels:hover .panel .desc,.panels:hover .panel .tags{opacity:1;transform:none;width:auto}
+  .services-grid{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .fcols{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  .ctap{padding:36px}
+  .cta-h{font-size:44px !important;line-height:1.05 !important}
+  .wm{font-size:22vw;height:auto;line-height:1}
+}
+@media (max-width: 768px){
+  .nav{display:none}
+  .services-grid{grid-template-columns:1fr}
+}
+
+.fade-item{transition:opacity .35s ease, transform .35s ease}
+.fade-item.hide{display:none;opacity:0;transform:scale(.96)}
+</style>
+</head>
+<body>
+
+<div style="position:relative;width:100%;min-height:100vh;overflow-x:hidden;background:#FBF8F2">
+
+  <!-- TOP LOCATION BAR -->
+  <aside aria-label="Clinic announcement" style="background:#14110D;color:#FBF8F2;padding:9px 0;font-size:12.5px;letter-spacing:.02em;border-bottom:1px solid rgba(216,182,106,.2)">
+    <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span class="pill-loc"><span class="dot"></span> Bahria Town, Rawalpindi Clinic</span>
+        <span style="color:rgba(251,248,242,.7)">Aesthetic · Dermatology · Dental · Wellness</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:20px;color:rgba(251,248,242,.85)">
+        <a href="tel:+923364411112" style="display:inline-flex;align-items:center;gap:6px;transition:color .2s" onmouseover="this.style.color='#D8B66A'" onmouseout="this.style.color='rgba(251,248,242,.85)'">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +92 336 4411112
+        </a>
+        <a href="https://wa.me/923364411112?text=Hi%20Skin%20IQ%20Clinic%20Bahria%20Town,%20I%20would%20like%20to%20inquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" style="color:#25D366;display:inline-flex;align-items:center;gap:6px;font-weight:600">
+          WhatsApp Concierge
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- STICKY HEADER -->
+  <header class="header">
+    <div class="wrap" style="height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px">
+      <a href="index.html" style="display:flex;align-items:center;gap:12px">
+        <img src="./assets/c334e950b42ba58b44bab811ea44f345.png" alt="Skin IQ Logo" width="44" height="44" style="display:block;width:44px;height:44px;object-fit:contain">
+        <div style="display:flex;flex-direction:column">
+          <span class="gold-text" style="font-size:24px;line-height:1;font-weight:800;letter-spacing:.04em">SKIN-IQ</span>
+          <span style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:2px">Bahria Town · Rawalpindi</span>
+        </div>
+      </a>
+
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About us</a>
+        <a href="services.html" class="active">Services</a>
+        <a href="#book">Contact</a>
+      </nav>
+
+      <div style="display:flex;align-items:center;gap:12px">
+        <a class="btn btn-gold" href="#book" style="height:44px;padding:0 20px;font-size:13.5px">Book Appointment</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ALL SERVICES HERO SECTION (LOW CONTENT, TO-THE-POINT) -->
+  <section class="services-hero">
+    <div class="wrap">
+      <div class="hero-layout">
+        <div>
+          <span class="eyebrow"><i></i>Clinical Services</span>
+          <h1 class="hero-h1">
+            Care, tailored to<br>
+            <span class="gold-text">your skin &amp; smile.</span>
+          </h1>
+          <p style="font-size:clamp(16px,1.8vw,18px);line-height:1.6;color:var(--muted);margin:0;max-width:620px">
+            Skin IQ Clinic is an aesthetic, dermatology, dental and wellness clinic in Bahria Town, Rawalpindi. Advanced skin, hair, laser, cosmetic dentistry, and physiotherapy treatments — doctor-led, sterile and natural.
+          </p>
+
+          <!-- ALL SERVICES QUICK TAGS -->
+          <div class="quick-tags">
+            <a class="quick-tag" href="services/hydrafacial.html">HydraFacial</a>
+            <a class="quick-tag" href="services/botox.html">Botox &amp; Dermal Fillers</a>
+            <a class="quick-tag" href="services/skin-rejuvenation.html">Brightening &amp; Peels</a>
+            <a class="quick-tag" href="services/acne-scar-care.html">Acne &amp; Scar Care</a>
+            <a class="quick-tag" href="services/facial-prp.html">Facial PRP</a>
+            <a class="quick-tag" href="services/laser-hair-removal.html">Face &amp; Full Body Laser</a>
+            <a class="quick-tag" href="services/fue-hair-transplant.html">FUE Hair, Beard &amp; Eyebrow</a>
+            <a class="quick-tag" href="services/hair-prp.html">Hair PRP Therapy</a>
+            <a class="quick-tag" href="services/cosmetic-dentistry.html">Dental &amp; Smile Makeovers</a>
+            <a class="quick-tag" href="services/physiotherapy.html">Physiotherapy</a>
+          </div>
+        </div>
+
+        <!-- ROTATING EMBLEM -->
+        <div style="display:flex;justify-content:center">
+          <div style="position:relative;width:220px;height:220px">
+            <svg viewBox="0 0 240 240" width="220" height="220" aria-hidden="true" style="position:absolute;inset:0;animation:spin 22s linear infinite">
+              <defs><path id="skiniq-circ" d="M120,120 m-100,0 a100,100 0 1,1 200,0 a100,100 0 1,1 -200,0"></path></defs>
+              <text font-size="13" font-weight="600" fill="#8A6420"><textPath href="#skiniq-circ" textLength="618" lengthAdjust="spacing">SKIN-IQ CLINIC · BAHRIA TOWN RAWALPINDI · INTELLIGENT CARE ·</textPath></text>
+            </svg>
+            <img src="./assets/c334e950b42ba58b44bab811ea44f345.png" alt="" style="position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;object-fit:contain">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANIMATED EXPANDABLE PANELS (TO-THE-POINT ANIMATION) -->
+  <section class="accordion-section">
+    <div class="wrap">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap">
+        <div>
+          <span class="eyebrow" style="color:var(--gold-light)"><i></i>Speciality Suites</span>
+          <h2 style="margin:16px 0 0;font-size:36px;letter-spacing:-.025em">Hover to explore our clinical suites.</h2>
+        </div>
+        <a class="btn btn-gold" href="#treatments" style="height:46px;font-size:13.5px">View Full List ↓</a>
+      </div>
+
+      <div class="panels">
+        <!-- 01 SKIN & AESTHETIC -->
+        <article class="panel">
+          <div class="panel-bg" style="background-image:url('./assets/service-hydrafacial.jpg')"></div>
+          <div class="panel-overlay"></div>
+          <div class="panel-content">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <span style="font-size:15px;font-weight:600;letter-spacing:.14em;color:var(--gold-light)">01</span>
+              <a href="services/hydrafacial.html" class="arr" aria-label="View Aesthetic & Skin"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            </div>
+            <div>
+              <h3 style="margin:0 0 10px;font-size:28px;line-height:1.15;font-weight:500;letter-spacing:-.02em">Aesthetic &amp; Skin</h3>
+              <p class="desc" style="margin:0 0 14px;font-size:14px;line-height:1.55;color:rgba(251,248,242,.88)">HydraFacial, Botox, dermal fillers, chemical peels, acne scar care &amp; facial PRP.</p>
+              <div class="tags"><span>HydraFacial</span><span>Botox &amp; Fillers</span><span>Peels</span><span>Facial PRP</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 LASER SERVICES -->
+        <article class="panel">
+          <div class="panel-bg" style="background-image:url('./assets/service-laser.jpg')"></div>
+          <div class="panel-overlay"></div>
+          <div class="panel-content">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <span style="font-size:15px;font-weight:600;letter-spacing:.14em;color:var(--gold-light)">02</span>
+              <a href="services/laser-hair-removal.html" class="arr" aria-label="View Laser Services"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            </div>
+            <div>
+              <h3 style="margin:0 0 10px;font-size:28px;line-height:1.15;font-weight:500;letter-spacing:-.02em">Laser Services</h3>
+              <p class="desc" style="margin:0 0 14px;font-size:14px;line-height:1.55;color:rgba(251,248,242,.88)">Laser hair removal for face, body, full face &amp; full body smoothness.</p>
+              <div class="tags"><span>Face &amp; Full Face</span><span>Body &amp; Full Body</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 HAIR RESTORATION -->
+        <article class="panel">
+          <div class="panel-bg" style="background-image:url('./assets/service-prp-hair.jpg')"></div>
+          <div class="panel-overlay"></div>
+          <div class="panel-content">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <span style="font-size:15px;font-weight:600;letter-spacing:.14em;color:var(--gold-light)">03</span>
+              <a href="services/fue-hair-transplant.html" class="arr" aria-label="View Hair Restoration"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            </div>
+            <div>
+              <h3 style="margin:0 0 10px;font-size:28px;line-height:1.15;font-weight:500;letter-spacing:-.02em">Hair Restoration</h3>
+              <p class="desc" style="margin:0 0 14px;font-size:14px;line-height:1.55;color:rgba(251,248,242,.88)">FUE hair transplants, beard &amp; eyebrow restoration, hair PRP &amp; restoration planning.</p>
+              <div class="tags"><span>FUE &amp; Beard</span><span>Hair PRP</span><span>Planning</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04 DENTAL CARE -->
+        <article class="panel">
+          <div class="panel-bg" style="background-image:url('./assets/service-dental-smile.jpg')"></div>
+          <div class="panel-overlay"></div>
+          <div class="panel-content">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <span style="font-size:15px;font-weight:600;letter-spacing:.14em;color:var(--gold-light)">04</span>
+              <a href="services/cosmetic-dentistry.html" class="arr" aria-label="View Dental Care"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            </div>
+            <div>
+              <h3 style="margin:0 0 10px;font-size:28px;line-height:1.15;font-weight:500;letter-spacing:-.02em">Dental Care</h3>
+              <p class="desc" style="margin:0 0 14px;font-size:14px;line-height:1.55;color:rgba(251,248,242,.88)">Consultations, cosmetic care, teeth whitening, implants, braces &amp; smile makeovers.</p>
+              <div class="tags"><span>Smile Makeovers</span><span>Implants</span><span>Braces</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 05 PHYSIOTHERAPY -->
+        <article class="panel">
+          <div class="panel-bg" style="background-image:url('./assets/service-physio.jpg')"></div>
+          <div class="panel-overlay"></div>
+          <div class="panel-content">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <span style="font-size:15px;font-weight:600;letter-spacing:.14em;color:var(--gold-light)">05</span>
+              <a href="services/physiotherapy.html" class="arr" aria-label="View Physiotherapy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            </div>
+            <div>
+              <h3 style="margin:0 0 10px;font-size:28px;line-height:1.15;font-weight:500;letter-spacing:-.02em">Physiotherapy</h3>
+              <p class="desc" style="margin:0 0 14px;font-size:14px;line-height:1.55;color:rgba(251,248,242,.88)">Rehabilitation therapy, pain management, sports injury recovery &amp; post-surgical programs.</p>
+              <div class="tags"><span>Rehab</span><span>Pain Relief</span><span>Sports &amp; Post-Op</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTERABLE SERVICES CATALOG BY EXACT CATEGORY -->
+  <div class="filter-bar">
+    <div class="wrap">
+      <div class="filter-track" role="tablist">
+        <button class="f-btn active" data-category="all" role="tab">All Categories <span class="badge">12</span></button>
+        <button class="f-btn" data-category="skin" role="tab">Aesthetic &amp; Skin Treatments <span class="badge">5</span></button>
+        <button class="f-btn" data-category="laser" role="tab">Laser Services <span class="badge">1</span></button>
+        <button class="f-btn" data-category="hair" role="tab">Hair Restoration <span class="badge">3</span></button>
+        <button class="f-btn" data-category="dental-physio" role="tab">Dental &amp; Physiotherapy Services <span class="badge">3</span></button>
+      </div>
+    </div>
+  </div>
+
+  <section id="treatments" style="padding:60px 0 90px">
+    <div class="wrap" style="display:flex;flex-direction:column;gap:64px">
+
+      <!-- CATEGORY 1: AESTHETIC & SKIN TREATMENTS -->
+      <div class="cat-group" data-group="skin">
+        <div style="border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:28px">
+          <span class="eyebrow"><i></i>01 · Dermatology &amp; Aesthetics</span>
+          <h2 style="margin:10px 0 6px;font-size:clamp(24px,2.8vw,32px);font-weight:600;letter-spacing:-.02em">Aesthetic &amp; Skin Treatments</h2>
+          <p style="margin:0;font-size:15px;color:var(--muted)">HydraFacial, Botox &amp; dermal fillers, brightening peels, acne scar remodeling, and facial PRP.</p>
+        </div>
+        <div class="services-grid">
+          <article class="srv-card fade-item" data-category="skin">
+            <div class="srv-thumb"><img src="./assets/service-hydrafacial.jpg" alt="HydraFacial and Deep Cleansing Facials" loading="lazy"><span class="srv-badge">Aesthetic &amp; Skin</span></div>
+            <div class="srv-body">
+              <h3 class="srv-title">HydraFacial &amp; Deep Cleansing Facials</h3>
+              <p class="srv-summary">Patented 3-step vortex extraction, deep pore cleansing, and antioxidant peptide infusion with zero downtime.</p>
+              <a class="srv-link" href="services/hydrafacial.html">View details →</a>
+            </div>
+          </article>
+          <article class="srv-card fade-item" data-category="skin">
+            <div class="srv-thumb"><img src="./assets/service-botox.jpg" alt="Botox, Dermal Fillers and Anti-Aging" loading="lazy"><span class="srv-badge">Injectables</span></div>
+            <div class="srv-body">
+              <h3 class="srv-title">Botox, Dermal Fillers &amp; Anti-Aging</h3>
+              <p class="srv-summary">Physician-administered Botox micro-dosing, dermal fillers, and anti-aging treatments for balanced expression.</p>
+              <a class="srv-link" href="services/botox.html">View details →</a>
+            </div>
+          </article>
+          <article class="srv-card fade-item" data-category="skin">
+            <div class="srv-thumb"><img src="./assets/hero-skin-glow.jpg" alt="Skin Rejuvenation, Brightening & Chemical Peels" loading="lazy"><span class="srv-badge">Brightening &amp; Peels</span></div>
+            <div class="srv-body">
+              <h3 class="srv-title">Skin Rejuvenation, Brightening &amp; Peels</h3>
+              <p class="srv-summary">Melanin-safe chemical peels, clinical brightening therapy, and cellular skin rejuvenation.</p>
+              <a class="srv-link" href="services/skin-rejuvenation.html">View details →</a>
+            </div>
+          </article>
+          <article class="srv-card fade-item" data-category="skin">
+            <div class="srv-thumb"><img src="./assets/service-acne.jpg" alt="Acne and Acne Scar Care" loading="lazy"><span class="srv-badge">Dermatology</span></div>
+            <div class="srv-body">
+              <h3 class="srv-title">Acne &amp; Acne Scar Care</h3>
+              <p class="srv-summary">Targeted acne control paired with subcision, TCA Cross, and RF microneedling for pitted scar remodeling.</p>
+              <a class="srv-link" href="services/acne-scar-care.html">View details →</a>
+            </div>
+          </article>
+          <article class="srv-card fade-item" data-category="skin">
+            <div class="srv-thumb"><img src="./assets/treatment-injectables.jpg" alt="PRP for the Face" loading="lazy"><span class="srv-badge">Regenerative</span></div>
+            <div class="srv-body">
+              <h3 class="srv-title">PRP (Platelet-Rich Plasma) for the Face</h3>
+              <p class="srv-summary">Autologous growth-factor facial PRP to stimulate collagen, shrink pores, and brighten under-eyes naturally.</p>
+              <a class="srv-link" href="services/facial-prp.html">View details →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- CATEGORY 2: LASER SERVICES -->
+      <div class="cat-group" data-group="laser">
+        <div style="border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:28px">
+          <span class="eyebrow"><i></i>02 · Medical Laser</span>
+          <h2 style="margin:10px 0 6px;font-size:clamp(24px,2.8vw,32px);font-weight:600;letter-spacing:-.02em">Laser Services</h2>
+          <p style="margin:0;font-size:15px;color:var(--muted)">Triple-wavelength sapphire ice-cooled diode laser hair removal safe for Pakistani skin.</p>
+        </div>
+        <div class="services-grid">
+          <article class="srv-card fade-item" data-category="laser">
+            <div class="srv-thumb"><img src="./assets/service-laser.jpg" alt="Laser Hair Removal for Face, Body, Full Face and Full Body" loading="lazy"><span class="srv-badge">Laser Services</span></div>
+            <div class="srv-body">
+              <h3 class="srv-title">Laser Hair Removal (Face, Body, Full Face &amp; Full Body)</h3>
+              <p class="srv-summary">Permanent hair reduction for facial areas, targeted body zones, full face, and complete full body smoothness with -4°C cooling.</p>
+              <a class="srv-link" href="services/laser-hair-removal.html">View details →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- CATEGORY 3: HAIR RESTORATION -->
+      <div class="cat-group" data-group="hair">
+        <div style="border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:28px">
+          <span class="eyebrow"><i></i>03 · Trichology &amp; Surgery</span>
+          <h2 style="margin:10px 0 6px;font-size:clamp(24px,2.8vw,32px);font-weight:600;letter-spacing:-.02em">Hair Restoration</h2>
+          <p style="margin:0;font-size:15px;color:var(--muted)">FUE hair, beard &amp; eyebrow transplants, non-surgical hair PRP, and diagnostic restoration planning.</p>
+        </div>
+        <div class="services-grid">
+          <article class="srv-card fade-item" data-category="hair">
+            <div class="srv-thumb"><img src="./assets/compare-hair-after.jpg" alt="FUE Hair Transplants, Beard and Eyebrow Restoration" loading="lazy"><span class="srv-badge">FUE Transplant</span></div>
+            <div class="srv-body">
+              <h3 class="srv-title">FUE Hair Transplants, Beard &amp; Eyebrow Restoration</h3>
+              <p class="srv-summary">Scarless micro-FUE hair transplantation plus high-density beard sculpting and natural eyebrow artistry.</p>
+              <a class="srv-link" href="services/fue-hair-transplant.html">View details →</a>
+            </div>
+          </article>
+          <article class="srv-card fade-item" data-category="hair">
+            <div class="srv-thumb"><img src="./assets/service-prp-hair.jpg" alt="Hair PRP Therapy and Non-Surgical Treatments" loading="lazy"><span class="srv-badge">Non-Surgical</span></div>
+            <div class="srv-body">
+              <h3 class="srv-title">Hair PRP Therapy &amp; Non-Surgical Treatments</h3>
+              <p class="srv-summary">Swiss-centrifuged PRP, GFC growth factors, and scalp boosters to halt shedding and thicken follicles.</p>
+              <a class="srv-link" href="services/hair-prp.html">View details →</a>
+            </div>
+          </article>
+          <article class="srv-card fade-item" data-category="hair">
+            <div class="srv-thumb"><img src="./assets/service-consultation.jpg" alt="Hair Fall Consultations and Restoration Planning" loading="lazy"><span class="srv-badge">Planning</span></div>
+            <div class="srv-body">
+              <h3 class="srv-title">Hair Fall Consultations &amp; Restoration Planning</h3>
+              <p class="srv-summary">50x digital trichoscopy analysis, medical root-cause screening, and custom hair preservation roadmaps.</p>
+              <a class="srv-link" href="services/hair-fall-consultation.html">View details →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- CATEGORY 4: DENTAL & PHYSIOTHERAPY SERVICES -->
+      <div class="cat-group" data-group="dental-physio">
+        <div style="border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:28px">
+          <span class="eyebrow"><i></i>04 · Dentistry &amp; Rehabilitation</span>
+          <h2 style="margin:10px 0 6px;font-size:clamp(24px,2.8vw,32px);font-weight:600;letter-spacing:-.02em">Dental &amp; Physiotherapy Services</h2>
+          <p style="margin:0;font-size:15px;color:var(--muted)">Complete Dental consultations, implants, braces &amp; smile makeovers alongside orthopedic Physiotherapy.</p>
+        </div>
+        <div class="services-grid">
+          <article class="srv-card fade-item" data-category="dental-physio">
+            <div class="srv-thumb"><img src="./assets/service-dental.jpg" alt="General Dental Consultations, Implants & Braces" loading="lazy"><span class="srv-badge">Dental</span></div>
+            <div class="srv-body">
+              <h3 class="srv-title">General Dental, Implants &amp; Braces</h3>
+              <p class="srv-summary">General dental consultations, German titanium implants, and modern orthodontic braces for lifetime oral health.</p>
+              <a class="srv-link" href="services/dental-implants.html">View details →</a>
+            </div>
+          </article>
+          <article class="srv-card fade-item" data-category="dental-physio">
+            <div class="srv-thumb"><img src="./assets/service-dental-smile.jpg" alt="Cosmetic Dental Care, Teeth Whitening & Smile Makeovers" loading="lazy"><span class="srv-badge">Cosmetic Dental</span></div>
+            <div class="srv-body">
+              <h3 class="srv-title">Cosmetic Care, Whitening &amp; Smile Makeovers</h3>
+              <p class="srv-summary">Cosmetic dental care, in-chair Zoom teeth whitening, e.max veneers, and complete Digital Smile Makeovers.</p>
+              <a class="srv-link" href="services/cosmetic-dentistry.html">View details →</a>
+            </div>
+          </article>
+          <article class="srv-card fade-item" data-category="dental-physio">
+            <div class="srv-thumb"><img src="./assets/service-physio.jpg" alt="Physiotherapy Rehabilitation & Pain Management" loading="lazy"><span class="srv-badge">Physiotherapy</span></div>
+            <div class="srv-body">
+              <h3 class="srv-title">Physiotherapy, Rehab &amp; Pain Management</h3>
+              <p class="srv-summary">Rehabilitation therapy, targeted pain management, sports injury recovery, and guided post-surgical programs.</p>
+              <a class="srv-link" href="services/physiotherapy.html">View details →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- AT LAST: ONE CTA (EXACT SAME AS HOME PAGE) -->
+  <section id="book" style="padding:40px 0 60px;background:#FBF8F2">
+    <div class="wrap">
+      <div class="ctap">
+        <div style="position:absolute;right:0;top:0;bottom:0;width:55%;background-image:radial-gradient(ellipse at center,rgba(216,182,106,.2),transparent 75%),url('https://images.pexels.com/photos/3865712/pexels-photo-3865712.jpeg?auto=compress&cs=tinysrgb&w=1200');background-size:cover;background-position:center;opacity:.28;mix-blend-mode:luminosity;pointer-events:none"></div>
+        <img class="ctamark" src="./assets/c334e950b42ba58b44bab811ea44f345.png" alt="">
+        <span class="eyebrow" style="color:#14110D"><i></i>Book your visit</span>
+        <h2 class="cta-h">Your most confident self starts here.</h2>
+        <p style="position:relative;max-width:480px;margin:24px 0 0;font-size:18px;line-height:1.55;color:#2a2116">Book your appointment with our medical, dental and aesthetic team in Bahria Town, Rawalpindi today.</p>
+        <div style="position:relative;display:flex;gap:14px;flex-wrap:wrap;margin-top:36px">
+          <a class="btn btn-ink" href="https://wa.me/923364411112?text=Hi%20Skin%20IQ%20Clinic%20Bahria%20Town,%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer">
+            Book via WhatsApp <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="tel:+923364411112">+92 336 4411112</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXACT SAME FOOTER AS IN HOME PAGE -->
+  <footer style="position:relative;flex:1;display:flex;flex-direction:column;padding-top:100px;overflow:hidden;background:#14110D;color:#FBF8F2">
+    <div class="wrap">
+      <div class="fcols" style="display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:48px">
+        <div>
+          <img src="./assets/fe806716b22fd15cb1de06b324b668de.png" alt="SKIN-IQ" style="display:block;width:190px;height:auto">
+          <p style="max-width:280px;margin:24px 0 0;font-size:15px;line-height:1.6;color:rgba(251,248,242,.78)">Intelligent skin care and aesthetics. Look closely, treat only what your skin needs.</p>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--gold-light)">TREATMENTS</div>
+          <ul class="flinks">
+            <li><a href="services/hydrafacial.html">HydraFacial &amp; Skin Care</a></li>
+            <li><a href="services/botox.html">Botox, Fillers &amp; Peels</a></li>
+            <li><a href="services/laser-hair-removal.html">Face &amp; Full Body Laser</a></li>
+            <li><a href="services/fue-hair-transplant.html">FUE &amp; Hair Restoration</a></li>
+            <li><a href="services/cosmetic-dentistry.html">Dental &amp; Smile Makeovers</a></li>
+            <li><a href="services/physiotherapy.html">Physiotherapy &amp; Rehab</a></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--gold-light)">CLINIC</div>
+          <ul class="flinks">
+            <li><a href="about.html">About us</a></li>
+            <li><a href="services.html">All Services</a></li>
+            <li><a href="index.html#method">How it works</a></li>
+            <li><a href="index.html#testimonials">Patient reviews</a></li>
+            <li><a href="index.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--gold-light)">CONTACT</div>
+          <ul class="flinks">
+            <li>Bahria Town, Rawalpindi, Pakistan</li>
+            <li>+92 336 4411112</li>
+            <li>concierge@skiniqclinic.pk</li>
+            <li>Mon – Sat: 11:00am – 8:30pm</li>
+          </ul>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:72px;padding-top:24px;border-top:1px solid rgba(216,182,106,.22);font-size:13px;color:rgba(251,248,242,.66)">
+        <span>© 2026 SKIN-IQ. All rights reserved.</span>
+        <span>Privacy · Terms</span>
+      </div>
+    </div>
+    <div class="wrap" style="margin-top:auto;padding-top:48px">
+      <div class="wm" aria-hidden="true">SKIN-IQ</div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+(function() {
+  const filterButtons = document.querySelectorAll('.f-btn');
+  const categoryGroups = document.querySelectorAll('.cat-group');
+
+  filterButtons.forEach(btn => {
+    btn.addEventListener('click', function() {
+      filterButtons.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      this.classList.add('active');
+      this.setAttribute('aria-selected', 'true');
+
+      const targetCategory = this.getAttribute('data-category');
+
+      categoryGroups.forEach(group => {
+        const groupCategory = group.getAttribute('data-group');
+        if (targetCategory === 'all' || groupCategory === targetCategory) {
+          group.style.display = 'block';
+        } else {
+          group.style.display = 'none';
+        }
+      });
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
